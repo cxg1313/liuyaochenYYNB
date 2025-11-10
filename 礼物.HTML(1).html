@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+var _czc = _czc || [];
+(function () {
+	var um = document.createElement("script");
+	um.src = "https://v1.cnzz.com/z.js?id=1281334347&async=1";
+	var s = document.getElementsByTagName("script")[0];
+	s.parentNode.insertBefore(um, s);
+})();
+</script>
+  <title>一份神秘礼物😈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- 内嵌样式，无需额外styles.css文件 -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: #0f1015;
+      color: #fff;
+      min-height: 100vh;
+    }
+    #app {
+      position: relative;
+      min-height: 100vh;
+    }
+    /* 弹窗样式 */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal {
+      background: #1e1f29;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 400px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .icon {
+      font-size: 24px;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .content {
+      font-size: 16px;
+      color: #d1d1d1;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+    }
+    .btn {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn.primary {
+      background: #722ed1;
+      color: #fff;
+    }
+    .btn.primary:hover {
+      background: #8349e2;
+      transform: translateY(-2px);
+    }
+    /* 悬浮球统一样式（含QQ群） */
+    #float-balls {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 90;
+    }
+    .float-ball {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(114, 46, 209, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(114, 46, 209, 0.4);
+      transition: all 0.3s;
+    }
+    .float-ball:hover {
+      background: #722ed1;
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(114, 46, 209, 0.6);
+    }
+    /* 音频隐藏 */
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="modal-backdrop" id="start-backdrop" aria-hidden="false">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="titlebar">
+          <span class="icon">😈</span>
+          <span class="title" id="modal-title">神秘礼物</span>
+        </div>
+        <div class="content">这里有一份礼物，确定要打开吗？</div>
+        <div class="actions">
+          <button class="btn primary" id="confirm-btn" autofocus>确定</button>
+        </div>
+      </div>
+    </div>
+    <div id="popup-layer" aria-live="polite" aria-atomic="false"></div>
+    
+    <!-- 右下角悬浮球（含QQ群1160235879） -->
+   <div id="float-balls" style="display: none;">
+      <a href="https://pan.quark.cn/s/ed9d639c90b9" target="_blank" class="float-ball" id="ball-make">
+        <span>制作</span>
+      </a>
+      <a href="https://pan.quark.cn/s/ed9d639c90b9" target="_blank" class="float-ball" id="ball-more">
+        <span>更多</span>
+      </a>
+      <a href="tencent://groupwpa/?subcmd=all&groupid=1160235879" target="_blank" class="float-ball" id="ball-qq">
+        <span>QQ群</span>
+      </a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" preload="auto">
+    <source src="https://sf5-hl-cdn-tos.douyinstatic.com/obj/ies-music/7538982702662699786.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // 核心交互逻辑：点击确定关闭弹窗、显示悬浮球、播放音乐
+    const confirmBtn = document.getElementById('confirm-btn');
+    const startBackdrop = document.getElementById('start-backdrop');
+    const floatBalls = document.getElementById('float-balls');
+    const bgMusic = document.getElementById('bgMusic');
+
+    confirmBtn.addEventListener('click', () => {
+      // 关闭弹窗
+      startBackdrop.style.display = 'none';
+      // 显示悬浮球
+      floatBalls.style.display = 'flex';
+      // 播放背景音乐（需用户交互后触发，符合浏览器规则）
+      bgMusic.play().catch(err => {
+        console.log('音乐播放需用户授权，可忽略此提示');
+      });
+    });
+  </script>
+  <script src="1.js"></script>
+</body>
+</html>
